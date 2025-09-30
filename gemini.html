@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ferose Mohammed | AI, Full-Stack Developer Portfolio</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Inter Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+    <style>
+        /* Custom Tailwind Configuration */
+        :root {
+            --primary-color: #06b6d4; /* sky-500 for accents */
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        /* Dark Mode Styling (Default) */
+        .dark body {
+            background-color: #111827; /* Dark Gray background */
+            color: #e5e7eb; /* Light text (White/Light Grey) */
+        }
+
+        /* Light Mode Styling */
+        body {
+            background-color: #f9fafb; /* Light Gray background */
+            color: #1f2937; /* Dark text (Black/Dark Grey) */
+        }
+
+        /* Accent classes */
+        .text-accent {
+            color: var(--primary-color);
+        }
+        .bg-accent-hover:hover {
+            background-color: var(--primary-color);
+            color: #111827;
+        }
+        .border-accent {
+            border-color: var(--primary-color);
+        }
+
+        /* Custom scrollbar for webkit browsers for aesthetic purposes */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #1f2937; /* Dark mode track */
+        }
+
+        .dark ::-webkit-scrollbar-thumb {
+            background: var(--primary-color);
+            border-radius: 4px;
+        }
+
+        /* Responsive Navbar background change for sticky effect */
+        .navbar-scrolled {
+            background-color: #1f2937e0; /* Semi-transparent dark blue on scroll */
+            backdrop-filter: blur(5px);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .light .navbar-scrolled {
+            background-color: #f3f4f6e0; /* Semi-transparent light gray on scroll */
+            backdrop-filter: blur(5px);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        /* Icon SVG Base Styles */
+        .icon {
+            width: 1.25rem;
+            height: 1.25rem;
+            stroke-width: 2;
+        }
+    </style>
+</head>
+
+<body class="transition-colors duration-500">
+
+    <!-- Navigation Bar -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+        <nav class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#home" class="text-2xl font-extrabold tracking-tight text-accent transition duration-300 hover:scale-105">Ferose Mohammed</a>
+            <div class="hidden md:flex space-x-6 items-center">
+                <a href="#projects" class="nav-link">Projects</a>
+                <a href="#skills" class="nav-link">Skills</a>
+                <a href="#experience" class="nav-link">Experience</a>
+                <a href="#certs" class="nav-link">Certifications</a>
+                <!-- Dark/Light Mode Toggle Button (Moon/Sun SVG) -->
+                <button id="theme-toggle" class="p-2 rounded-full hover:bg-sky-500/20 transition-colors duration-300">
+                    <svg id="moon-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+                    <svg id="sun-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon hidden"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+                </button>
+            </div>
+            <!-- Mobile Menu Button (Hamburger SVG) -->
+            <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg hover:bg-sky-500/20 transition-colors duration-300">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+            </button>
+        </nav>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-gray-800/95 dark:bg-gray-900/95 backdrop-blur-sm p-4 text-center rounded-b-lg shadow-xl">
+            <a href="#projects" class="mobile-nav-link">Projects</a>
+            <a href="#skills" class="mobile-nav-link">Skills</a>
+            <a href="#experience" class="mobile-nav-link">Experience</a>
+            <a href="#certs" class="mobile-nav-link">Certifications</a>
+            <button id="mobile-theme-toggle" class="w-full mt-2 py-2 rounded-lg text-sm bg-sky-500/10 text-accent transition duration-300 hover:bg-sky-500 hover:text-white">Toggle Dark/Light Mode</button>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-6">
+        
+        <!-- === 1. HERO SECTION === -->
+        <section id="home" class="min-h-screen flex items-center pt-24 pb-12">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+                <!-- Text Content -->
+                <div class="md:col-span-8">
+                    <p class="text-xl font-medium text-accent mb-4">Hi, I'm Ferose Mohammed</p>
+                    <h1 class="text-5xl md:text-7xl font-extrabold leading-tight mb-4">
+                        Software Developer & <span class="text-accent block lg:inline">AI Specialist</span>
+                    </h1>
+                    <!-- Updated text colors for better light mode contrast -->
+                    <p class="text-lg text-gray-700 dark:text-gray-300 mb-8 max-w-2xl">
+I am a highly motivated Computer Science & Engineering graduate with a specialization in Artificial Intelligence and Intelligent Process Automation (CGPA: 9.49/10). My expertise spans Full-Stack Development (MERN, Django, Spring Boot) and AI/ML solutions using TensorFlow, PyTorch, and OpenCV.
+</p>
+                    <!-- Action Buttons -->
+                    <div class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4">
+                        <a href="#projects" class="btn-primary">View Projects</a>
+                        <a href="mailto:mdferose371@gmail.com" class="btn-secondary">Get In Touch</a>
+                    </div>
+                </div>
+
+                <!-- Contact/Social Links (Card Style) -->
+                <div class="md:col-span-4 self-start mt-8 md:mt-0">
+                    <div class="p-6 rounded-xl border border-sky-500/30 shadow-2xl dark:bg-gray-800/50 bg-gray-100 transition-colors duration-500">
+                        <h2 class="text-xl font-bold mb-4 border-b pb-2 border-sky-500/50 text-accent">Connect</h2>
+                        <ul class="space-y-3">
+                            <li class="flex items-center space-x-3">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon text-accent"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2Z"/><path d="m22 6-10 7L2 6"/></svg>
+                                <span class="text-sm">mdferose371@gmail.com</span>
+                            </li>
+
+                             <li class="flex items-center space-x-3">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07A19.5 19.5 0 0 1 3.1 9.81 19.8 19.8 0 0 1 0 1.18 2 2 0 0 1 2 0h3a2 2 0 0 1 2 1.72c.12.9.39 1.77.8 2.57a2 2 0 0 1-.45 2.18l-1.3 1.3a16 16 0 0 0 6.9 6.9l1.3-1.3a2 2 0 0 1 2.18-.45c.8.41 1.67.68 2.57.8a2 2 0 0 1 1.72 2Z"/>
+        </svg>
+        <span class="text-sm">+91-8106594204</span>
+      </li>
+
+                            <li class="flex items-center space-x-3">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon text-accent"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+                                <a href="https://linkedin.com/in/ferose-mohammed" target="_blank" class="text-sm hover:underline">ferose-mohammed</a>
+                            </li>
+                          
+
+                            <li class="flex items-center space-x-3">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 30" width="25" height="25" 
+       class="text-accent" fill="currentColor">
+    <path d="M15,3C8.373,3,3,8.373,3,15c0,5.623,3.872,10.328,9.092,11.63C12.036,26.468,12,26.28,12,26.047v-2.051 
+    c-0.487,0-1.303,0-1.508,0c-0.821,0-1.551-0.353-1.905-1.009c-0.393-0.729-0.461-1.844-1.435-2.526 
+    c-0.289-0.227-0.069-0.486,0.264-0.451c0.615,0.174,1.125,0.596,1.605,1.222c0.478,0.627,0.703,0.769,1.596,0.769 
+    c0.433,0,1.081-0.025,1.691-0.121c0.328-0.833,0.895-1.6,1.588-1.962c-3.996-0.411-5.903-2.399-5.903-5.098 
+    c0-1.162,0.495-2.286,1.336-3.233C9.053,10.647,8.706,8.73,9.435,8c1.798,0,2.885,1.166,3.146,1.481
+    C13.477,9.174,14.461,9,15.495,9c1.036,0,2.024,0.174,2.922,0.483C18.675,9.17,19.763,8,21.565,8c0.732,0.731,0.381,2.656,0.102,3.594 
+    c0.836,0.945,1.328,2.066,1.328,3.226c0,2.697-1.904,4.684-5.894,5.097C18.199,20.49,19,22.1,19,23.313v2.734 
+    c0,0.104-0.023,0.179-0.035,0.268C23.641,24.676,27,20.236,27,15C27,8.373,21.627,3,15,3z"/>
+  </svg>
+  <a href="https://github.com/ferose371" target="_blank" class="text-sm hover:underline">ferose371 (GitHub)</a>
+</li>
+
+                            <li class="flex items-center space-x-3">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" class="text-accent">
+    <path d="M17 8L18.8398 9.85008C19.6133 10.6279 20 11.0168 20 11.5C20 11.9832 19.6133 12.3721 18.8398 13.1499L17 15" 
+      stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M7 8L5.16019 9.85008C4.38673 10.6279 4 11.0168 4 11.5C4 11.9832 4.38673 12.3721 5.16019 13.1499L7 15" 
+      stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M14.5 4L9.5 20" 
+      stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+  <a href="#" target="_blank" class="text-sm hover:underline">LeetCode Profile</a>
+</li>
+
+
+
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- --- SECTION DIVIDER --- -->
+        <div class="h-px w-full bg-sky-500/30 my-12"></div>
+
+        <!-- === 2. PROJECTS SECTION === -->
+        <section id="projects" class="py-12">
+            <h2 class="section-heading">Featured Projects</h2>
+            <p class="section-subtext">Innovative solutions leveraging Full-Stack and AI/ML expertise.</p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mt-12">
+                <!-- Project Card 1: Vacant Parking Detection System -->
+                <div class="project-card">
+                    <h3 class="card-title">Vacant Parking Detection System</h3>
+                    <p class="text-sm font-medium text-accent mb-3">Python, TensorFlow (CNN), OpenCV, YOLO</p>
+                    <!-- Updated text colors for better light mode contrast -->
+                    <ul class="list-disc list-inside space-y-2 text-gray-700 dark:text-gray-300 ml-4">
+                        <li>Developed a "CNN-based model" achieving "99.18% accuracy" for real-time parking slot detection.</li>
+                        <li>Implemented real-time video prediction using OpenCV + YOLO, ensuring a low "200ms detection latency".</li>
+                    </ul>
+                    <a href="#" target="_blank" class="card-link mt-4">View Case Study &rarr;</a>
+                </div>
+
+                <!-- Project Card 2: Room Rental Management System -->
+                <div class="project-card">
+                    <h3 class="card-title">Room Rental Management System</h3>
+                    <p class="text-sm font-medium text-accent mb-3">MERN Stack (ReactJS, NodeJS, Express, MongoDB)</p>
+                    <!-- Updated text colors for better light mode contrast -->
+                    <ul class="list-disc list-inside space-y-2 text-gray-700 dark:text-gray-300 ml-4">
+                        <li>Built a full-stack MERN application with robust "JWT authentication", property listings, and advanced search filters.</li>
+                        <li>Designed and deployed "REST APIs with MongoDB" (Frontend on Vercel, Backend on Render), tested with 100+ users.</li>
+                    </ul>
+                    <a href="#" target="_blank" class="card-link mt-4">View Repository &rarr;</a>
+                </div>
+
+                <!-- Project Card 3: Library Management System -->
+                <div class="project-card">
+                    <h3 class="card-title">Library Management System</h3>
+                    <p class="text-sm font-medium text-accent mb-3">Java, Spring Boot, Spring Security, Hibernate, MySQL</p>
+                    <!-- Updated text colors for better light mode contrast -->
+                    <ul class="list-disc list-inside space-y-2 text-gray-700 dark:text-gray-300 ml-4">
+                        <li>Engineered a Spring Boot app featuring "role-based authentication (JWT)", CRUD operations, and Swagger API docs.</li>
+                        <li>Optimized queries using Spring Data JPA/Hibernate, efficiently managing "10K+ records" with "85% test coverage".</li>
+                    </ul>
+                    <a href="#" target="_blank" class="card-link mt-4">View Application &rarr;</a>
+                </div>
+
+                <!-- Project Card 4: Event Management System -->
+                <div class="project-card">
+                    <h3 class="card-title">Event Management System</h3>
+                    <p class="text-sm font-medium text-accent mb-3">Python, Django, SQLite, HTML/CSS/Bootstrap</p>
+                    <!-- Updated text colors for better light mode contrast -->
+                    <ul class="list-disc list-inside space-y-2 text-gray-700 dark:text-gray-300 ml-4">
+                        <li>Developed a Django platform for comprehensive event scheduling, registration, and ticketing with REST APIs.</li>
+                        <li>Integrated secure authentication, "CSRF protection", and an admin module for efficient event and user management.</li>
+                    </ul>
+                    <a href="#" target="_blank" class="card-link mt-4">View Codebase &rarr;</a>
+                </div>
+            </div>
+        </section>
+        
+        <!-- --- SECTION DIVIDER --- -->
+        <div class="h-px w-full bg-sky-500/30 my-12"></div>
+
+        <!-- === 3. SKILLS SECTION === -->
+        <section id="skills" class="py-12">
+            <h2 class="section-heading">Technical Expertise</h2>
+            <p class="section-subtext">A versatile skill set across Full-Stack, AI/ML, and DevOps.</p>
+
+            <div class="mt-12 space-y-8">
+                <!-- Skill Group: Languages & Frameworks -->
+                <div>
+                    <h3 class="text-2xl font-semibold mb-6 text-accent">Languages & Full-Stack</h3>
+                    <div class="flex flex-wrap gap-3">
+                        <span class="skill-tag">Python</span>
+                        <span class="skill-tag">Java (Spring Boot)</span>
+                        <span class="skill-tag">JavaScript / TypeScript</span>
+                        <span class="skill-tag">C</span>
+                        <span class="skill-tag">R</span>
+                        <span class="skill-tag">SQL</span>
+                        <span class="skill-tag">ReactJS</span>
+                        <span class="skill-tag">NextJS</span>
+                        <span class="skill-tag">NodeJS (Express)</span>
+                        <span class="skill-tag">Django</span>
+                        <span class="skill-tag">Flask</span>
+                        <span class="skill-tag">HTML & CSS</span>
+                    </div>
+                </div>
+
+                <!-- Skill Group: AI/ML & Data -->
+                <div>
+                    <h3 class="text-2xl font-semibold mb-6 text-accent">AI/ML & Data Science</h3>
+                    <div class="flex flex-wrap gap-3">
+                        <span class="skill-tag">TensorFlow</span>
+                        <span class="skill-tag">PyTorch</span>
+                        <span class="skill-tag">Scikit-learn</span>
+                        <span class="skill-tag">OpenCV</span>
+                        <span class="skill-tag">Machine Learning</span>
+                        <span class="skill-tag">Deep Learning (CNN/ANN)</span>
+                        <span class="skill-tag">Data Science</span>
+                        <span class="skill-tag">YOLO</span>
+                    </div>
+                </div>
+
+                <!-- Skill Group: Databases & Tools -->
+                <div>
+                    <h3 class="text-2xl font-semibold mb-6 text-accent">Databases & Tools</h3>
+                    <div class="flex flex-wrap gap-3">
+                        <span class="skill-tag">MySQL</span>
+                        <span class="skill-tag">PostgreSQL</span>
+                        <span class="skill-tag">MongoDB</span>
+                        <span class="skill-tag">SQLite</span>
+                        <span class="skill-tag">Git & GitHub</span>
+                        <span class="skill-tag">Docker</span>
+                        <span class="skill-tag">AWS</span>
+                        <span class="skill-tag">Azure</span>
+                        <span class="skill-tag">Oracle Cloud</span>
+                    </div>
+                </div>
+
+                <!-- Skill Group: Core Concepts -->
+                <div>
+                    <h3 class="text-2xl font-semibold mb-6 text-accent">Core Concepts</h3>
+                    <div class="flex flex-wrap gap-3">
+                        <span class="skill-tag">Data Structures & Algorithms (DSA)</span>
+                        <span class="skill-tag">Object-Oriented Programming (OOP)</span>
+                        <span class="skill-tag">System Design</span>
+                        <span class="skill-tag">Operating Systems (OS)</span>
+                        <span class="skill-tag">Computer Networks (CN)</span>
+                        <span class="skill-tag">DBMS</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- --- SECTION DIVIDER --- -->
+        <div class="h-px w-full bg-sky-500/30 my-12"></div>
+
+        <!-- === 4. EXPERIENCE SECTION (Updated for responsiveness and dot alignment) === -->
+        <section id="experience" class="py-12">
+            <h2 class="section-heading">Professional Experience & Internships</h2>
+            <p class="section-subtext">Applying knowledge in real-world, industry-led environments.</p>
+
+            <div class="mt-12 space-y-8 relative">
+                <!-- Timeline Line (Hidden on mobile) -->
+                <div class="absolute left-3 md:left-1/2 transform -translate-x-1/2 h-full w-0.5 bg-sky-500/30 hidden md:block"></div>
+
+                <!-- Experience Item 1: RPA Developer (Right side on desktop) -->
+                <div class="experience-item">
+                    <div class="timeline-dot"></div>
+                    <!-- Added md:pl-0 md:pr-12 for desktop spacing and removed mobile ml-8 from content, moved it to CSS class -->
+                    <div class="experience-content md:text-right md:pl-0 md:pr-12">
+                        <h3 class="card-title text-accent">RPA Developer Virtual Internship</h3>
+                        <p class="text-lg font-semibold dark:text-gray-200 text-gray-800">AICTE / UiPath Academic Alliance</p>
+                        <p class="text-sm text-gray-500 dark:text-gray-400 mb-2">Apr 2024 - Jun 2024</p>
+                        <!-- Updated text colors for better light mode contrast -->
+                        <p class="text-gray-700 dark:text-gray-300">Built an automation workflows using UiPath Studio to optimize<br/> repetitive business processes, resulting in a "30% reduction in<br/> task time".</p>
+                    </div>
+                </div>
+
+                <!-- Experience Item 2: AI-ML Virtual Internship (Left side on desktop) -->
+                <div class="experience-item md:flex-row-reverse">
+                    <div class="timeline-dot"></div>
+                    <!-- Added md:pr-0 md:pl-12 for desktop spacing -->
+                    <div class="experience-content md:text-left md:pr-0 md:pl-12">
+                        <h3 class="card-title text-accent">AI-ML Virtual Internship (Google for Developers)</h3>
+                        <p class="text-lg font-semibold dark:text-gray-200 text-gray-800">AICTE / Google for Developers</p>
+                        <p class="text-sm text-gray-500 dark:text-gray-400 mb-2">Jan 2024 - Mar 2024</p>
+                        <!-- Updated text colors for better light mode contrast -->
+                        <p class="text-gray-700 dark:text-gray-300">Applied "TensorFlow and ML APIs to real-world datasets,<br/> delivering models for image classification and object detection.<br/> Earned "30+ verified Google Developer badges".</p>
+                    </div>
+                </div>
+
+                <!-- Experience Item 3: Android Developer (Right side on desktop) -->
+                <div class="experience-item">
+                    <div class="timeline-dot"></div>
+                    <div class="experience-content md:text-right md:pl-0 md:pr-12">
+                        <h3 class="card-title text-accent">Android Developer Virtual Internship</h3>
+                        <p class="text-lg font-semibold dark:text-gray-200 text-gray-800">AICTE / Google for Developers</p>
+                        <p class="text-sm text-gray-500 dark:text-gray-400 mb-2">Sep 2023 - Nov 2023</p>
+                        <!-- Updated text colors for better light mode contrast -->
+                        <p class="text-gray-700 dark:text-gray-300">Developed and tested Android apps in Android Studio, integrating<br/> "Kotlin for adaptive layouts". Achieved Google Developer<br/> profile recognition.</p>
+                    </div>
+                </div>
+
+                <!-- Experience Item 4: Data Analytics Virtual Internship (Left side on desktop) -->
+                <div class="experience-item md:flex-row-reverse">
+                    <div class="timeline-dot"></div>
+                    <div class="experience-content md:text-left md:pr-0 md:pl-12">
+                        <h3 class="card-title text-accent">Data Analytics Virtual Internship</h3>
+                        <p class="text-lg font-semibold dark:text-gray-200 text-gray-800">AICTE / AWS Academy</p>
+                        <p class="text-sm text-gray-500 dark:text-gray-400 mb-2">May 2023 - Jul 2023</p>
+                        <!-- Updated text colors for better light mode contrast -->
+                        <p class="text-gray-700 dark:text-gray-300">Built analytics pipelines using "AWS S3, Glue, and QuickSight",<br/> generating dashboards to showcase business KPIs.</p>
+                    </div>
+                </div>
+
+                <!-- Experience Item 5: AI-ML Virtual Internship (AWS) (Right side on desktop) -->
+                <div class="experience-item">
+                    <div class="timeline-dot"></div>
+                    <div class="experience-content md:text-right md:pl-0 md:pr-12">
+                        <h3 class="card-title text-accent">AI-ML Virtual Internship (AWS)</h3>
+                        <p class="text-lg font-semibold dark:text-gray-200 text-gray-800">AICTE / AWS Academy</p>
+                        <p class="text-sm text-gray-500 dark:text-gray-400 mb-2">Dec 2022 - Feb 2023</p>
+                        <!-- Updated text colors for better light mode contrast -->
+                        <p class="text-gray-700 dark:text-gray-300">Designed ML models using "AWS SageMaker", predicting<br/> outcomes from real-world datasets. Led to multiple<br/> AWS and ML certifications.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- --- SECTION DIVIDER --- -->
+        <div class="h-px w-full bg-sky-500/30 my-12"></div>
+
+        <!-- === 5. CERTIFICATIONS & EDUCATION SECTION === -->
+        <section id="certs" class="py-12">
+            <h2 class="section-heading">Education & Achievements</h2>
+            <p class="section-subtext">Formal background and notable competitive successes.</p>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mt-12">
+                <!-- Education Card -->
+                <div class="md:col-span-1 bg-sky-500/10 dark:bg-sky-500/10 p-6 rounded-xl border border-sky-500/30 shadow-lg transition duration-300 hover:shadow-sky-500/30">
+                    <h3 class="text-2xl font-bold text-accent mb-3 flex items-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon mr-3"><path d="M22 10v6M2 10l10-4 10 4M6 12l2-2v4M12 18V6"/></svg>
+                        Education
+                    </h3>
+                    <p class="text-xl font-semibold dark:text-gray-200 text-gray-800">KL University</p>
+                    <p class="text-md font-medium text-gray-500 mb-4">2021 - 2025 | Vijayawada, India</p>
+                    <!-- Updated text colors for better light mode contrast -->
+                    <p class="text-gray-700 dark:text-gray-300 mb-2">B.Tech, Computer Science & Engineering</p>
+                    <p class="text-lg font-bold text-accent">CGPA: 9.49/10</p>
+                    <p class="text-sm italic text-gray-700 dark:text-gray-400 mt-2">Specialization in AI and Intelligent Process Automation (Honors Degree).</p>
+                </div>
+
+                <!-- Certifications List -->
+                <div class="md:col-span-2">
+                    <h3 class="text-2xl font-bold text-accent mb-6 flex items-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon mr-3"><path d="M12 20v-7M12 4l-7 7 7 7 7-7Z"/></svg>
+                        Cloud Certifications & Awards
+                    </h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="achievement-item">
+                            <span class="text-lg font-medium dark:text-white text-gray-800">AWS Certified Solutions Architect Associate</span>
+                            <span class="text-sm text-accent">(Cloud)</span>
+                        </div>
+                        <div class="achievement-item">
+                            <span class="text-lg font-medium dark:text-white text-gray-800">Oracle Cloud Infrastructure 2023 Architect Associate</span>
+                            <span class="text-sm text-accent">(Cloud)</span>
+                        </div>
+                        <div class="achievement-item">
+                            <span class="text-lg font-medium dark:text-white text-gray-800">AZ-900: Microsoft Certified Azure Fundamentals</span>
+                            <span class="text-sm text-accent">(Cloud)</span>
+                        </div>
+                        <div class="achievement-item">
+                            <span class="text-lg font-medium dark:text-white text-gray-800">AI-900: Microsoft Certified Azure AI Fundamentals</span>
+                            <span class="text-sm text-accent">(AI)</span>
+                        </div>
+                        <div class="achievement-item">
+                            <span class="text-lg font-medium dark:text-white text-gray-800">Red Hat Certified Enterprise Application Developer</span>
+                            <span class="text-sm text-accent">(Dev)</span>
+                        </div>
+                        <div class="achievement-item">
+                            <span class="text-lg font-medium dark:text-white text-gray-800">Automation Anywhere RPA Professional (2023)</span>
+                            <span class="text-sm text-accent">(RPA)</span>
+                        </div>
+                        <div class="achievement-item sm:col-span-2">
+                            <span class="text-lg font-medium dark:text-white text-gray-800">Smart India Hackathon (SIH 2023) Top 10% Team</span>
+                            <!-- Updated text colors for better light mode contrast -->
+                            <span class="text-sm text-gray-700 dark:text-gray-400">Advanced to National-level submission stage.</span>
+                        </div>
+                        <div class="achievement-item sm:col-span-2">
+                            <span class="text-lg font-medium dark:text-white text-gray-800">Full Stack Hackathons (Scored 10/10 Grade)</span>
+                            <!-- Updated text colors for better light mode contrast -->
+                            <span class="text-sm text-gray-700 dark:text-gray-400">Delivering production-ready apps in Python, MERN, and Java stacks.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="mt-20 py-8 border-t border-sky-500/30 dark:bg-gray-900 bg-gray-200">
+        <div class="max-w-6xl mx-auto px-6 text-center text-sm text-gray-700 dark:text-gray-400">
+            <p>&copy; 2025 Ferose Mohammed. All rights reserved.</p>
+            <p class="mt-2">Built with HTML & Tailwind CSS for GitHub Pages deployment.</p>
+            <div class="flex justify-center space-x-4 mt-3">
+                <a href="mailto:mdferose371@gmail.com" class="text-accent hover:text-sky-400 transition">Email</a>
+                <span class="text-gray-500">|</span>
+                <a href="https://linkedin.com/in/ferose-mohammed" target="_blank" class="text-accent hover:text-sky-400 transition">LinkedIn</a>
+                <span class="text-gray-500">|</span>
+                <a href="https://github.com/ferose371" target="_blank" class="text-accent hover:text-sky-400 transition">GitHub</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Global Styling for Reusability -->
+    <style>
+        .section-heading {
+            /* Base color is light for dark mode */
+            @apply text-4xl md:text-5xl font-extrabold mb-2;
+            color: #e5e7eb; /* Default (dark mode) text color */
+        }
+        .section-subtext {
+            /* Base color is light for dark mode */
+            @apply text-xl;
+            color: #9ca3af; /* Default (dark mode) text-gray-400 color */
+        }
+        .project-card {
+            @apply p-6 rounded-xl border border-sky-500/30 shadow-lg dark:bg-gray-800/50 bg-white transition duration-500 hover:shadow-xl hover:border-sky-500/50;
+        }
+        .card-title {
+            @apply text-2xl font-bold text-accent mb-2;
+        }
+        .card-link {
+            @apply inline-flex items-center text-accent font-semibold text-sm hover:underline mt-2;
+        }
+        .skill-tag {
+            @apply px-4 py-2 bg-sky-500/20 text-accent rounded-full text-sm font-medium transition duration-300 hover:bg-sky-500 hover:text-white shadow-md;
+        }
+        .nav-link {
+            @apply text-gray-400 dark:text-gray-300 hover:text-accent font-medium transition duration-300;
+        }
+        .mobile-nav-link {
+            @apply block py-2 text-gray-300 hover:text-accent font-medium transition duration-300 border-b border-gray-700/50;
+        }
+        .btn-primary {
+            @apply px-8 py-3 rounded-full font-bold text-white bg-accent shadow-lg shadow-sky-500/50 transition duration-300 hover:bg-sky-400 hover:shadow-sky-400/70 text-center;
+        }
+        .btn-secondary {
+            @apply px-8 py-3 rounded-full font-bold border-2 border-accent text-accent transition duration-300 hover:bg-sky-500/20 hover:text-sky-400 text-center;
+        }
+        /* Experience section styling for timeline fix */
+        .experience-item {
+            /* Ensures alternating content on desktop */
+            @apply flex flex-col md:flex-row md:even:flex-row-reverse relative mb-12;
+        }
+        .experience-content {
+            /* ml-8 for mobile spacing from the left border/dot */
+            @apply p-4 rounded-xl shadow-lg dark:bg-gray-800/70 bg-gray-50 border-l-4 border-accent md:w-1/2 ml-8;
+        }
+        .timeline-dot {
+            /* Mobile: Aligned with the left border/line */
+            @apply absolute left-[16px] w-4 h-4 rounded-full bg-accent border-4 z-10 -ml-1 top-4;
+            /* Desktop: Centered */
+            @apply md:left-1/2 md:transform md:-translate-x-1/2;
+        }
+        /* Fix dot border for dark/light mode */
+        .dark .timeline-dot {
+            @apply border-gray-900;
+        }
+        .light .timeline-dot {
+            @apply border-gray-50;
+        }
+        
+        /* Adjust colors for light mode specifically */
+        .light .section-heading {
+            color: #1d1f22; /* Dark text in light mode */
+        }
+        .light .section-subtext {
+            color: #181a1c; /* Darker grey in light mode */
+        }
+        .light .project-card {
+            background-color: white;
+            color: #1f2937;
+        }
+        .light .experience-content {
+            background-color: #f3f4f6;
+            color: #1f2937;
+        }
+        .light .achievement-item {
+            background-color: white;
+            color: #1f2937;
+        }
+        
+        /* Ensure text in content is dark in light mode (overrides for generic classes) */
+        .light .text-gray-700 {
+            color: #4b5563; /* Dark gray for contrast */
+        }
+        .light .text-gray-800 {
+            color: #1f2937; /* Even darker text for key elements in light mode */
+        }
+
+        /* Desktop spacing for Experience section to create gap from the center line */
+        .experience-item:not(.md\:flex-row-reverse) > .experience-content {
+            @apply md:pr-12 md:text-right;
+        }
+        .experience-item.md\:flex-row-reverse > .experience-content {
+            @apply md:pl-12 md:text-left;
+        }
+    </style>
+
+    <!-- JavaScript for Dark/Light Mode Toggle and Sticky Navbar -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const html = document.documentElement;
+            const toggleButton = document.getElementById('theme-toggle');
+            const mobileToggleButton = document.getElementById('mobile-theme-toggle');
+            const moonIcon = document.getElementById('moon-icon');
+            const sunIcon = document.getElementById('sun-icon');
+            const navbar = document.getElementById('navbar');
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+
+            // --- Theme Functions ---
+            const isDark = () => html.classList.contains('dark');
+
+            const applyTheme = (isDark) => {
+                if (isDark) {
+                    html.classList.add('dark');
+                    moonIcon.classList.remove('hidden');
+                    sunIcon.classList.add('hidden');
+                    localStorage.setItem('theme', 'dark');
+                } else {
+                    html.classList.remove('dark');
+                    moonIcon.classList.add('hidden');
+                    sunIcon.classList.remove('hidden');
+                    localStorage.setItem('theme', 'light');
+                }
+            };
+
+            // Initialize theme from localStorage or default to dark
+            const storedTheme = localStorage.getItem('theme');
+            if (storedTheme === 'light') {
+                applyTheme(false);
+            } else {
+                applyTheme(true); // Default to dark mode
+            }
+
+            // Toggle Handler
+            const handleToggle = () => {
+                applyTheme(!isDark());
+            };
+            toggleButton.addEventListener('click', handleToggle);
+            mobileToggleButton.addEventListener('click', handleToggle);
+
+            // --- Sticky Navbar ---
+            const handleScroll = () => {
+                if (window.scrollY > 50) {
+                    navbar.classList.add('navbar-scrolled');
+                } else {
+                    navbar.classList.remove('navbar-scrolled');
+                }
+            };
+            window.addEventListener('scroll', handleScroll);
+            
+            // Initial check in case of page reload far down
+            handleScroll();
+
+            // --- Mobile Menu Toggle ---
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+            
+            // Hide mobile menu after clicking a link
+            document.querySelectorAll('#mobile-menu a').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+
+            // Smooth scrolling for all internal anchors
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    document.querySelector(this.getAttribute('href')).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>
